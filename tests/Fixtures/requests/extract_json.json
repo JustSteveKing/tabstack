@@ -1,0 +1,17 @@
+{
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "stories": {
+        "type": "array"
+      }
+    }
+  },
+  "url": "https://news.ycombinator.com",
+  "effort": "standard",
+  "geo_target": {
+    "country": "US"
+  },
+  "nocache": true
+}
+

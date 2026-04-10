@@ -1,0 +1,13 @@
+{
+  "content": "# Example Article\n\nThis is a markdown body.",
+  "url": "https://example.com/blog/article",
+  "metadata": {
+    "author": "Jane Doe",
+    "title": "Example Article",
+    "description": "An example page",
+    "site_name": "Example",
+    "keywords": ["docs", "example"],
+    "created_at": "2026-01-01T00:00:00Z"
+  }
+}
+

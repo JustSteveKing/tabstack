@@ -1,0 +1,10 @@
+{
+  "url": "https://example.com/blog/article",
+  "effort": "standard",
+  "geo_target": {
+    "country": "GB"
+  },
+  "metadata": true,
+  "nocache": true
+}
+

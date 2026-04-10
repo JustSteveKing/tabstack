@@ -1,0 +1,6 @@
+event: start
+data: {"status":"starting"}
+
+event: complete
+data: {"result":"done"}
+

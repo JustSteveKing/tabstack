@@ -1,0 +1,6 @@
+event: phase
+data: {"phase":"search"}
+
+event: complete
+data: {"answer":"Done"}
+

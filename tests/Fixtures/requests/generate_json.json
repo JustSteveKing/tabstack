@@ -1,0 +1,18 @@
+{
+  "instructions": "For each story, categorize it and write a one-sentence summary.",
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "summaries": {
+        "type": "array"
+      }
+    }
+  },
+  "url": "https://news.ycombinator.com",
+  "effort": "max",
+  "geo_target": {
+    "country": "JP"
+  },
+  "nocache": false
+}
+

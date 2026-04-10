@@ -1,0 +1,7 @@
+{
+  "query": "What are the latest developments in quantum computing?",
+  "fetch_timeout": 20,
+  "mode": "fast",
+  "nocache": true
+}
+

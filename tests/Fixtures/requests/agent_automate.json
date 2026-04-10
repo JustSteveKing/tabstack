@@ -1,0 +1,15 @@
+{
+  "task": "Find the top 3 trending repositories and extract their details",
+  "data": {
+    "limit": 3
+  },
+  "geo_target": {
+    "country": "US"
+  },
+  "guardrails": "Browse and extract only. Do not interact with repositories.",
+  "interactive": false,
+  "maxIterations": 5,
+  "maxValidationAttempts": 2,
+  "url": "https://github.com/trending"
+}
+
