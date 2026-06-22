@@ -7,12 +7,14 @@ namespace JustSteveKing\Tabstack\Responses;
 final readonly class AutomateEvent
 {
     /**
-     * @param string|null $event Event payload data
-     * @param mixed|null $data The event type (e.g., start, agent:processing, complete)
+     * @param string|null $event The event type (e.g., start, agent:processing, complete)
+     * @param mixed $data Event payload: a Payload for object data, otherwise the raw scalar/null
+     * @param string|null $id The SSE event id, if the stream provided one
      */
     public function __construct(
         public ?string $event = null,
         public mixed $data = null,
+        public ?string $id = null,
     ) {}
 
     /**
@@ -21,9 +23,12 @@ final readonly class AutomateEvent
      */
     public static function fromArray(array $data): self
     {
+        $payload = $data['data'] ?? null;
+
         return new self(
             event: is_string($data['event'] ?? null) ? $data['event'] : null,
-            data: $data['data'] ?? null,
+            data: is_array($payload) ? new Payload($payload) : $payload,
+            id: is_string($data['id'] ?? null) ? $data['id'] : null,
         );
     }
 }

@@ -28,7 +28,8 @@ trait HasTabstackClient
             uri: $this->tabstack->baseUri->withPath(
                 path: $path,
             ),
-        )->withHeader('Authorization', 'Bearer ' . $this->tabstack->apiKey());
+        )->withHeader('Authorization', 'Bearer ' . $this->tabstack->apiKey())
+            ->withHeader('User-Agent', 'tabstack-php/' . Tabstack::VERSION);
     }
 
     public function payload(string $payload): StreamInterface

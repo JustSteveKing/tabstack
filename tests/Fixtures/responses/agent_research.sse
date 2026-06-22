@@ -1,6 +1,8 @@
-event: phase
+id: r-1
+event: searching:start
 data: {"phase":"search"}
 
+id: r-2
 event: complete
-data: {"answer":"Done"}
+data: {"report":"# Findings","message":"done","timestamp":1700000000,"metadata":{"mode":"fast","totalPagesAnalyzed":4}}
 

@@ -8,6 +8,7 @@ final readonly class ExtractMarkdown
 {
     /**
      * @param string $url URL to fetch and convert to markdown.
+     * @param MarkdownContent|null $content Content scope to convert. "main": main article content only (default). "full": the entire page.
      * @param EffortLevel|null $effort Fetch effort level controlling speed vs. capability tradeoff. "min": fastest, no fallback (1-5s). "standard": balanced with enhanced reliability (default, 3-15s). "max": full browser rendering for JS-heavy sites (15-60s).
      * @param GeoTarget|null $geoTarget Optional geotargeting parameters for proxy requests
      * @param bool|null $metadata Include extracted metadata (Open Graph and HTML metadata) as a separate field in the response
@@ -15,6 +16,7 @@ final readonly class ExtractMarkdown
      */
     public function __construct(
         public string $url,
+        public ?MarkdownContent $content = null,
         public ?EffortLevel $effort = null,
         public ?GeoTarget $geoTarget = null,
         public ?bool $metadata = null,
@@ -27,6 +29,10 @@ final readonly class ExtractMarkdown
     public function toArray(): array
     {
         $payload = ['url' => $this->url];
+
+        if ($this->content instanceof MarkdownContent) {
+            $payload['content'] = $this->content->value;
+        }
 
         if ($this->effort instanceof EffortLevel) {
             $payload['effort'] = $this->effort->value;
