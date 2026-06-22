@@ -7,12 +7,14 @@ namespace JustSteveKing\Tabstack\Responses;
 final readonly class ResearchEvent
 {
     /**
-     * @param ResearchEventType|null $event The event type: phase, progress, complete, or error.
-     * @param mixed|null $data Event payload data
+     * @param string|null $event The event type (e.g., start, searching:start, writing:end, complete, error).
+     * @param mixed $data Event payload: a Payload for object data, otherwise the raw scalar/null.
+     * @param string|null $id The SSE event id, if the stream provided one.
      */
     public function __construct(
-        public ?ResearchEventType $event = null,
+        public ?string $event = null,
         public mixed $data = null,
+        public ?string $id = null,
     ) {}
 
     /**
@@ -21,15 +23,12 @@ final readonly class ResearchEvent
      */
     public static function fromArray(array $data): self
     {
-        $eventType = null;
-
-        if (is_string($data['event'] ?? null)) {
-            $eventType = ResearchEventType::tryFrom($data['event']);
-        }
+        $payload = $data['data'] ?? null;
 
         return new self(
-            event: $eventType,
-            data: $data['data'] ?? null,
+            event: is_string($data['event'] ?? null) ? $data['event'] : null,
+            data: is_array($payload) ? new Payload($payload) : $payload,
+            id: is_string($data['id'] ?? null) ? $data['id'] : null,
         );
     }
 }

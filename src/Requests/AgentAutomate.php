@@ -15,6 +15,8 @@ final readonly class AgentAutomate
      * @param int|null $maxIterations Maximum task iterations
      * @param int|null $maxValidationAttempts Maximum validation attempts
      * @param string|null $url Starting URL for the task
+     * @param list<string>|null $trustedHostnames Hosts where the action firewall is bypassed. WARNING: only list hosts you fully trust — bypassing the firewall exposes the agent to prompt injection.
+     * @param bool|null $unsafeMode Disable the action firewall entirely. WARNING: removes injection protections for every host; use only in fully trusted environments.
      */
     public function __construct(
         public string $task,
@@ -25,6 +27,8 @@ final readonly class AgentAutomate
         public ?int $maxIterations = null,
         public ?int $maxValidationAttempts = null,
         public ?string $url = null,
+        public ?array $trustedHostnames = null,
+        public ?bool $unsafeMode = null,
     ) {}
 
     /**
@@ -60,6 +64,14 @@ final readonly class AgentAutomate
 
         if (null !== $this->url) {
             $payload['url'] = $this->url;
+        }
+
+        if (null !== $this->trustedHostnames) {
+            $payload['trusted_hostnames'] = $this->trustedHostnames;
+        }
+
+        if (null !== $this->unsafeMode) {
+            $payload['unsafe_mode'] = $this->unsafeMode;
         }
 
         return $payload;

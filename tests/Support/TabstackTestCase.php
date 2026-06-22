@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace JustSteveKing\Tabstack\Tests\Support;
 
+use Closure;
 use Http\Mock\Client;
+use JustSteveKing\Tabstack\RetryConfig;
 use JustSteveKing\Tabstack\Tabstack;
 use Nyholm\Psr7\Uri;
 use PHPUnit\Framework\TestCase;
@@ -33,12 +35,14 @@ abstract class TabstackTestCase extends TestCase
         return $decoded;
     }
 
-    protected function makeTabstack(Client $client): Tabstack
+    protected function makeTabstack(Client $client, ?RetryConfig $retry = null, ?Closure $sleeper = null): Tabstack
     {
         return new Tabstack(
             apiKey: 'test-api-key',
             client: $client,
-            baseUri: new Uri('https://api.tabstack.com/v1'),
+            baseUri: new Uri('https://api.tabstack.ai/v1'),
+            retry: $retry ?? RetryConfig::disabled(),
+            sleeper: $sleeper,
         );
     }
 }

@@ -10,6 +10,10 @@
   "interactive": false,
   "maxIterations": 5,
   "maxValidationAttempts": 2,
-  "url": "https://github.com/trending"
+  "url": "https://github.com/trending",
+  "trusted_hostnames": [
+    "github.com"
+  ],
+  "unsafe_mode": false
 }
 

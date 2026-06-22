@@ -36,7 +36,7 @@ final class GenerateTest extends TabstackTestCase
 
         $request = $client->getLastRequest();
 
-        self::assertSame('https://api.tabstack.com/v1/generate/json', (string) $request->getUri());
+        self::assertSame('https://api.tabstack.ai/v1/generate/json', (string) $request->getUri());
         self::assertSame('application/json', $request->getHeaderLine('Content-Type'));
         self::assertSame('application/json', $request->getHeaderLine('Accept'));
 

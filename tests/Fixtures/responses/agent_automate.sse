@@ -1,6 +1,8 @@
+id: evt-1
 event: start
 data: {"status":"starting"}
 
+id: evt-2
 event: complete
-data: {"result":"done"}
+data: {"success":true,"finalAnswer":"All done","stats":{"iterations":3,"durationMs":1200,"actionCount":5}}
 

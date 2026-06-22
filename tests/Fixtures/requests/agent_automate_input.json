@@ -1,0 +1,13 @@
+{
+  "cancelled": false,
+  "fields": [
+    {
+      "ref": "field_email",
+      "value": "user@example.com"
+    },
+    {
+      "ref": "field_name",
+      "value": "Ada Lovelace"
+    }
+  ]
+}

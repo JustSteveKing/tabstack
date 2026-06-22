@@ -9,6 +9,7 @@ use JustSteveKing\Tabstack\Requests\EffortLevel;
 use JustSteveKing\Tabstack\Requests\ExtractJson;
 use JustSteveKing\Tabstack\Requests\ExtractMarkdown;
 use JustSteveKing\Tabstack\Requests\GeoTarget;
+use JustSteveKing\Tabstack\Requests\MarkdownContent;
 use JustSteveKing\Tabstack\Responses\ExtractJsonResponse;
 use JustSteveKing\Tabstack\Responses\ExtractMarkdownResponse;
 use JustSteveKing\Tabstack\Tests\Support\TabstackTestCase;
@@ -37,7 +38,7 @@ final class ExtractTest extends TabstackTestCase
 
         $request = $client->getLastRequest();
 
-        self::assertSame('https://api.tabstack.com/v1/extract/json', (string) $request->getUri());
+        self::assertSame('https://api.tabstack.ai/v1/extract/json', (string) $request->getUri());
         self::assertSame('application/json', $request->getHeaderLine('Content-Type'));
         self::assertSame('application/json', $request->getHeaderLine('Accept'));
 
@@ -56,6 +57,7 @@ final class ExtractTest extends TabstackTestCase
 
         $response = $this->makeTabstack($client)->extract()->markdown(new ExtractMarkdown(
             url: $payload['url'],
+            content: MarkdownContent::from($payload['content']),
             effort: EffortLevel::Standard,
             geoTarget: new GeoTarget(country: $payload['geo_target']['country']),
             metadata: $payload['metadata'],
@@ -70,7 +72,7 @@ final class ExtractTest extends TabstackTestCase
 
         $request = $client->getLastRequest();
 
-        self::assertSame('https://api.tabstack.com/v1/extract/markdown', (string) $request->getUri());
+        self::assertSame('https://api.tabstack.ai/v1/extract/markdown', (string) $request->getUri());
         self::assertSame('application/json', $request->getHeaderLine('Content-Type'));
         self::assertSame('application/json', $request->getHeaderLine('Accept'));
 

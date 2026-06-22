@@ -1,5 +1,6 @@
 {
   "url": "https://example.com/blog/article",
+  "content": "main",
   "effort": "standard",
   "geo_target": {
     "country": "GB"
